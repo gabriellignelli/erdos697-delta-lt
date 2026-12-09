@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos697DeltaLt"
+  description: >-
+    Lean proofs of Erdős Problem 697's density_exists and delta_lt:
+    the set of naturals divisible by some d ≡ 1 (mod m) with 1 < d < exp(m^α)
+    has a natural density δ(m, α), and δ(m, α) < (m^α + 1)/m for m > 0,
+    via periodicity with period ⌈exp(m^α)⌉! and a harmonic-sum bound.
+  authors:
+    - name: "Gabriel Lignelli"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Gabriel Lignelli"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N05", "11K06"]
+
+sources:
+  - title: "Erdős Problem 697 (erdosproblems.com/697)"
+    id: "https://www.erdosproblems.com/697"
+    type: "web post"
+    location: "https://www.erdosproblems.com/697"
+    relationship: "formalizes"
+    note: "Statements density_exists and erdos_697.variants.delta_lt as formalized in google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/697.lean)."
+  - title: "Hall, R. R., On some conjectures of Erdős, Astérisque 147-148 (1992), 313-319"
+    authors:
+      - name: "R. R. Hall"
+    type: "article"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9161"
+    relationship: "other"
+    note: "Upstream PR carrying the same proof inline in FormalConjecturesForMathlib (periodic-density lemma) and the short density_exists proof; this repository hosts the long delta_lt proof per that repo's 25-50 line guidance."
+
+status:
+  scope: >-
+    Proves Erdos697Challenge.density_exists and Erdos697Challenge.delta_lt
+    exactly as stated in Challenge.lean, with no extra hypotheses.
+    HasDensity/partialDensity definitions are copied verbatim from
+    formal-conjectures' FormalConjecturesForMathlib/Data/Set/Density.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-sonnet-4-5"]
+      framework: "n/a"
+      tool_setup: "AI-assisted: agent drafted the proof; human-reviewed via upstream PR google-deepmind/formal-conjectures#9161 (independent checks by maintainers/reviewers)."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Proof developed against pinned Lean v4.33.1 / Mathlib v4.33.1."
+  spend_usd: "not tracked"
+  notes: "Original proof by Gabriel Lignelli (freehand agent, claude-sonnet-4-5) in google-deepmind/formal-conjectures#9161; externalized here per maintainer request to keep long proofs out of the statement repository."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed, plus upstream review"
+  reviewers:
+    - "none (upstream PR reviewers: bocowgill, Jeptah, on google-deepmind/formal-conjectures#9161)"
+  notes: "Statement audited against erdosproblems.com/697 and Challenge.lean; proof compiled with lake env lean on Lean 4.33.1; axioms restricted to propext, Classical.choice, Quot.sound."
+
+alignment:
+  namespace: "Erdos697Challenge"
+  statements:
+    - source: "Erdos697.density_exists (formal-conjectures, FormalConjectures/ErdosProblems/697.lean)"
+      lean: "Erdos697Challenge.density_exists"
+    - source: "Erdos697.erdos_697.variants.delta_lt (formal-conjectures, FormalConjectures/ErdosProblems/697.lean)"
+      lean: "Erdos697Challenge.delta_lt"
