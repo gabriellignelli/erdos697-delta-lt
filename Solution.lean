@@ -75,9 +75,7 @@ theorem delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α < (m ^ α + 1) / m 
         calc
           ((Finset.range period).filter fun n => d ∣ n).card =
               ((Finset.range period).filter fun n => n ≡ 0 [MOD d]).card := by
-            congr 1
-            ext n
-            simp [Nat.modEq_zero_iff_dvd]
+            simp only [Nat.modEq_zero_iff_dvd]
           _ = Nat.count (fun n : ℕ => n ≡ 0 [MOD d]) period :=
             (Nat.count_eq_card_filter_range (fun n : ℕ => n ≡ 0 [MOD d]) period).symm
           _ = period / d := by
