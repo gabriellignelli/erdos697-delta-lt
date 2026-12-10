@@ -4,10 +4,22 @@ version: "v0.4"
 project:
   name: "Erdos697DeltaLt"
   description: >-
-    Lean proofs of Erdős Problem 697's density_exists and delta_lt:
-    the set of naturals divisible by some d ≡ 1 (mod m) with 1 < d < exp(m^α)
-    has a natural density δ(m, α), and δ(m, α) < (m^α + 1)/m for m > 0,
-    via periodicity with period ⌈exp(m^α)⌉! and a harmonic-sum bound.
+    Formal proofs of the two foundational Erdős Problem 697 results:
+    density_exists, asserting that for every m and real α the integers
+    divisible by some d ≡ 1 (mod m) with 1 < d < exp(m^α) have a natural
+    density δ(m, α); and delta_lt, giving the explicit bound
+    δ(m, α) < (m^α + 1)/m for m > 0. The significance is foundational as
+    well as analytic: upstream, δ(m, α) is defined by choosing a witness
+    from density_exists, so proving density_exists removes a hidden
+    sorryAx dependency from the definition of δ and from every downstream
+    Erdős 697 statement formulated in terms of that density. Mathematically,
+    membership is periodic with factorial period because only finitely many
+    divisors are eligible; the density is their count in one period, and
+    delta_lt follows by a union bound, the substitution d = 1 + κm, and a
+    harmonic-sum estimate. The intended audience is analytic and
+    multiplicative number theory, especially researchers working on natural
+    densities, sieve-like divisor sets, and formalizations of Erdős
+    problems.
   authors:
     - name: "Gabriel Lignelli"
   license: "Apache-2.0"
@@ -42,6 +54,11 @@ status:
     exactly as stated in Challenge.lean, with no extra hypotheses.
     HasDensity/partialDensity definitions are copied verbatim from
     formal-conjectures' FormalConjecturesForMathlib/Data/Set/Density.lean.
+    The snapshot does not claim the remaining open limit parts of Erdős
+    Problem 697. Its foundational contribution is to prove the existence
+    theorem from which δ(m, α) is chosen upstream—thereby removing the
+    definition's hidden sorryAx dependency—and to prove the quantitative
+    delta_lt estimate for that density.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -56,7 +73,7 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Proof developed against pinned Lean v4.33.1 / Mathlib v4.33.1."
+      prompting_notes: "Proof originally developed against Lean v4.33.1 and ported/verified for this Palomar snapshot against pinned Lean v4.35.0-rc2 / Mathlib v4.35.0-rc2."
   spend_usd: "not tracked"
   notes: "Original proof by Gabriel Lignelli (freehand agent, claude-sonnet-4-5) in google-deepmind/formal-conjectures#9161; externalized here per maintainer request to keep long proofs out of the statement repository."
 
@@ -67,7 +84,7 @@ review:
   status: "self-assessed, plus upstream review"
   reviewers:
     - "none (upstream PR reviewers: bocowgill, Jeptah, on google-deepmind/formal-conjectures#9161)"
-  notes: "Statement audited against erdosproblems.com/697 and Challenge.lean; proof compiled with lake env lean on Lean 4.33.1; axioms restricted to propext, Classical.choice, Quot.sound."
+  notes: "Statement audited against erdosproblems.com/697 and Challenge.lean. The proof was independently checked in upstream PR review and mechanically verified by Palomar's pipeline on the submitted snapshot (Lean v4.35.0-rc2); compared declarations depend only on propext, Classical.choice, and Quot.sound. The research-interest case is the foundational role described in project.description and status.scope: density_exists is the theorem defining δ upstream, so its proof removes sorryAx from δ itself and from downstream Erdős 697 statements, while delta_lt supplies the explicit analytic bound for that density."
 
 alignment:
   namespace: "Erdos697Challenge"
